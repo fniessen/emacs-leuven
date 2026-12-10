@@ -8143,7 +8143,6 @@ file, AUCTeX gives you a ~Command~ menu.
                    "lstlisting"
                    "minted"
                    "sverbatim"
-                   "tikzpicture"
                    "verbatim"))
       (add-to-list 'LaTeX-indent-environment-list
                    (list env #'current-indentation)))
