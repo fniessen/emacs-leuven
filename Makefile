@@ -25,7 +25,7 @@ help:
 	{ description = "" }' [Mm]akefile
 
 # Run all validation and compilation targets.
-all: lint-shell check compile
+all: check compile
 
 # Tangle every .org and .txt file in the repository.
 tangle:
@@ -62,6 +62,7 @@ test: test-org-structure test-shell-utilities test-checker-roots
 		-l tests/latex-output-font-lock-test.el \
 		-l tests/electric-pair-test.el \
 		-l tests/colorful-mode-test.el \
+		-l tests/rainbow-delimiters-test.el \
 		-l tests/org-typography-test.el \
 		-f ert-run-tests-batch-and-exit
 
@@ -77,8 +78,8 @@ test-shell-utilities:
 test-checker-roots:
 	bash tests/checker-roots-test.sh
 
-# Run the source checks.
-check: check-parens check-links check-org-structure
+# Run lint, static checks, and regression tests.
+check: lint-shell check-parens check-links check-org-structure test
 
 # Check parentheses in every Emacs Lisp source file.
 check-parens:
